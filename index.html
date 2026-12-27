@@ -79,7 +79,7 @@
           <h2 class="section-title">Daily Phone Reminders</h2>
           <span class="pill pill-metal">.ics Calendar</span>
         </div>
-        <p class="muted-note">Set your preferred times below and tap once to add recurring daily reminders for Prayer, Meals &amp; Enjoying Life directly to Google Calendar on your phone.</p>
+        <p class="muted-note">Set your preferred times and tap a button below to add daily recurring reminders straight into <strong>Google Calendar</strong> on your phone (or download an <code>.ics</code> file for Apple/other calendars).</p>
         <div class="reminder-grid">
           <label class="time-field">
             <span>Morning Prayer &amp; Porridge</span>
@@ -94,8 +94,13 @@
             <input type="time" id="rem-evening" value="18:00" />
           </label>
         </div>
-        <button type="button" class="btn btn-primary btn-full" id="btn-download-ics">
-          Download Daily Reminders (.ics)
+        <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-gcal-morning">+ Google Cal: Morning</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-gcal-midday">+ Google Cal: Midday</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-gcal-evening">+ Google Cal: Evening</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" id="btn-download-ics">
+          Download All 3 as Calendar File (.ics)
         </button>
       </article>
     </section>

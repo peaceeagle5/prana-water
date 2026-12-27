@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pranawater-v5';
+const CACHE_NAME = 'pranawater-v6';
 const ASSETS = [
   './',
   './index.html',

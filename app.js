@@ -514,56 +514,91 @@
     });
   });
 
-  function formatIcsTime(hhmm) {
-    const [h, m] = (hhmm || '08:00').split(':');
-    const now = new Date();
-    const y = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, '0');
-    const da = String(now.getDate()).padStart(2, '0');
-    return `${y}${mo}${da}T${h}${m}00`;
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function formatLocalCalDate(hhmm, addMinutes = 0) {
+    const [h, m] = (hhmm || '08:00').split(':').map(Number);
+    const d = new Date();
+    d.setHours(h, m + addMinutes, 0, 0);
+    return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
   }
 
-  document.getElementById('btn-download-ics').addEventListener('click', () => {
-    const events = [
+  function formatUtcStamp() {
+    const d = new Date();
+    return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
+  }
+
+  function getReminderEvents() {
+    return [
       {
-        uid: 'pranawater-morning@local',
+        key: 'morning',
+        uid: 'pranawater-morning@pranawater.app',
         time: state.reminders.morning,
-        summary: 'Morning Prayer & Spiced Porridge (Prārthanā · Yavāgū)',
+        summary: 'Morning Prayer & Spiced Porridge (Prarthana · Yavagu)',
         desc: 'Take 2 slow breaths of gratitude, enjoy warm millet/barley fruit porridge with your 6-spice mix, leave 1/4 empty (Mitahara), and savor the morning!'
       },
       {
-        uid: 'pranawater-midday@local',
+        key: 'midday',
+        uid: 'pranawater-midday@pranawater.app',
         time: state.reminders.midday,
-        summary: 'Midday Herbal Tea & Joy Pause (Ānanda · Uṣṇodaka)',
+        summary: 'Midday Herbal Tea & Joy Pause (Ananda · Usnodaka)',
         desc: 'Step away from screens! Sip warm CCF, tulsi, or ginger-mint tea, stretch, laugh, and enjoy life. Optional light fruit or seeds only if genuinely hungry.'
       },
       {
-        uid: 'pranawater-evening@local',
+        key: 'evening',
+        uid: 'pranawater-evening@pranawater.app',
         time: state.reminders.evening,
         summary: 'Evening Prayer & Light Sattvic Meal (Dwibhojana)',
         desc: 'Pause for gratitude before eating your light warm evening meal (or enjoy Restaurant Mode with friends). Finish 3+ hours before sleep.'
       }
     ];
+  }
+
+  function openGoogleCalendarReminder(key) {
+    const ev = getReminderEvents().find((x) => x.key === key);
+    if (!ev) return;
+    const start = formatLocalCalDate(ev.time, 0);
+    const end = formatLocalCalDate(ev.time, 20);
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: ev.summary,
+      details: ev.desc,
+      dates: `${start}/${end}`,
+      recur: 'RRULE:FREQ=DAILY'
+    });
+    window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank', 'noopener');
+  }
+
+  document.getElementById('btn-gcal-morning').addEventListener('click', () => openGoogleCalendarReminder('morning'));
+  document.getElementById('btn-gcal-midday').addEventListener('click', () => openGoogleCalendarReminder('midday'));
+  document.getElementById('btn-gcal-evening').addEventListener('click', () => openGoogleCalendarReminder('evening'));
+
+  document.getElementById('btn-download-ics').addEventListener('click', () => {
+    const events = getReminderEvents();
+    const stamp = formatUtcStamp();
 
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//Prana & Water//Sattvic Kapha Companion//EN',
-      'CALSCALE:GREGORIAN'
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH'
     ];
 
     events.forEach((ev) => {
-      const start = formatIcsTime(ev.time);
+      const start = formatLocalCalDate(ev.time, 0);
+      const end = formatLocalCalDate(ev.time, 20);
       lines.push(
         'BEGIN:VEVENT',
         `UID:${ev.uid}`,
+        `DTSTAMP:${stamp}`,
         `DTSTART:${start}`,
-        'DURATION:PT20M',
+        `DTEND:${end}`,
         'RRULE:FREQ=DAILY',
         `SUMMARY:${ev.summary}`,
         `DESCRIPTION:${ev.desc}`,
         'BEGIN:VALARM',
-        'TRIGGER:PT0M',
+        'TRIGGER:-PT0M',
         'ACTION:DISPLAY',
         `DESCRIPTION:${ev.summary}`,
         'END:VALARM',
@@ -572,14 +607,14 @@
     });
 
     lines.push('END:VCALENDAR');
-    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'prana-water-daily-reminders.ics';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Reminders downloaded — tap the .ics file on your phone to import!');
+    showToast('Calendar file (.ics) downloaded!');
   });
 
   // FOOD COMPASS
