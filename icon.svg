@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#174769"/>
+      <stop offset="100%" stop-color="#0E263D"/>
+    </linearGradient>
+    <linearGradient id="radha" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6A6C1"/>
+      <stop offset="100%" stop-color="#C85279"/>
+    </linearGradient>
+    <linearGradient id="saffron" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7C55F"/>
+      <stop offset="100%" stop-color="#D98216"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Outer Silver-Pearl Ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#F4EFF2" stroke-width="12" opacity="0.88"/>
+  <!-- Radha Lotus Petals (Side) -->
+  <path d="M256 232 C298 198 338 192 356 218 C324 248 288 252 256 232 Z" fill="url(#radha)"/>
+  <path d="M256 232 C214 198 174 192 156 218 C188 248 224 252 256 232 Z" fill="url(#radha)"/>
+  <!-- Center Saffron Crown Petal -->
+  <path d="M256 116 C276 160 298 190 256 234 C214 190 236 160 256 116 Z" fill="url(#saffron)"/>
+  <!-- Flowing Shyama Yin Water Waves -->
+  <path d="M132 292 Q194 256 256 292 T380 292" fill="none" stroke="#F4EFF2" stroke-width="15" stroke-linecap="round"/>
+  <path d="M156 340 Q206 310 256 340 T356 340" fill="none" stroke="#F6A6C1" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="256" cy="382" r="10" fill="url(#saffron)"/>
+</svg>

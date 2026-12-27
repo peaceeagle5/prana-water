@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#134E6F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Prana &amp; Water — Sattvic Kapha Companion</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <img src="./icon.svg" alt="" class="brand-icon" width="32" height="32" />
+      <div>
+        <h1 class="brand-title">Prana &amp; Water</h1>
+        <p class="brand-sub" id="rhythm-status">Sattvic · Kapha · Metal &amp; Water</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle dark mode" title="Toggle theme">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <!-- TAB 1: TODAY / RHYTHM -->
+    <section id="panel-today" class="tab-panel active" role="tabpanel" aria-labelledby="tab-today">
+      <article class="card joy-banner" id="joy-banner">
+        <div class="card-header-row">
+          <span class="pill pill-radha">Prārthanā · Ānanda <span class="devanagari">प्रार्थना · आनन्द</span></span>
+          <button type="button" class="text-btn" id="btn-next-joy">New prompt ↻</button>
+        </div>
+        <p class="joy-quote" id="joy-quote"></p>
+        <p class="joy-sub" id="joy-sub"></p>
+      </article>
+
+      <div class="wave-divider" aria-hidden="true">〰 🪷 〰</div>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="section-title">Today's 2-Meal Rhythm</h2>
+          <span class="pill pill-water" id="today-day-label">Today</span>
+        </div>
+        <p class="muted-note"><span class="sanskrit">Dvibhojana <span class="devanagari">द्विभोजन</span></span> (no cooked lunch) · Fresh <span class="sanskrit">Prāṇa <span class="devanagari">प्राण</span></span> · Leave ¼ empty</p>
+
+        <div class="rhythm-block">
+          <div class="rhythm-time">Morning · Cooked</div>
+          <h3 class="rhythm-heading" id="today-morning-title">Spiced Millet / Barley Fruit Porridge</h3>
+          <p class="rhythm-desc" id="today-morning-desc"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-open-porridge">Porridge Recipe &amp; Spice Jar</button>
+          </div>
+        </div>
+
+        <div class="rhythm-block">
+          <div class="rhythm-time">Midday · No Cooking</div>
+          <h3 class="rhythm-heading">Warm Herbal Tea &amp; Light Bridge</h3>
+          <p class="rhythm-desc">Sip warm CCF (cumin-coriander-fennel), tulsi, or ginger-mint tea. Only if truly hungry: 1 crisp pear/apple, a handful of blackberries/blueberries, or 1 tbsp pumpkin + black sesame seeds.</p>
+        </div>
+
+        <div class="rhythm-block">
+          <div class="rhythm-time">Early Evening · 3+ hrs before sleep</div>
+          <h3 class="rhythm-heading" id="today-evening-title">Planned Evening Meal</h3>
+          <p class="rhythm-desc" id="today-evening-desc"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-open-evening-recipe">View Recipe</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-jump-dining">Dining Out Instead →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="section-title">Daily Phone Reminders</h2>
+          <span class="pill pill-metal">.ics Calendar</span>
+        </div>
+        <p class="muted-note">Set your preferred times below and tap once to add recurring daily reminders for Prayer, Meals &amp; Enjoying Life directly to Google Calendar on your phone.</p>
+        <div class="reminder-grid">
+          <label class="time-field">
+            <span>Morning Prayer &amp; Porridge</span>
+            <input type="time" id="rem-morning" value="08:00" />
+          </label>
+          <label class="time-field">
+            <span>Midday Tea &amp; Joy Pause</span>
+            <input type="time" id="rem-midday" value="13:00" />
+          </label>
+          <label class="time-field">
+            <span>Evening Prayer &amp; Light Meal</span>
+            <input type="time" id="rem-evening" value="18:00" />
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="btn-download-ics">
+          Download Daily Reminders (.ics)
+        </button>
+      </article>
+    </section>
+
+    <!-- TAB 2: FOOD COMPASS -->
+    <section id="panel-compass" class="tab-panel" role="tabpanel" aria-labelledby="tab-compass" hidden>
+      <div class="sticky-controls">
+        <label class="search-box">
+          <span class="sr-only">Search foods in English or German</span>
+          <input type="search" id="food-search" placeholder="Search English or German (e.g. Gerste, pear, ginger)…" autocomplete="off" />
+        </label>
+        <div class="filter-row" id="tier-filters" role="group" aria-label="Filter by suitability">
+          <button type="button" class="chip active" data-tier="all">All</button>
+          <button type="button" class="chip chip-ideal" data-tier="ideal">● Ideal</button>
+          <button type="button" class="chip chip-moderate" data-tier="moderate">◐ Lightly</button>
+          <button type="button" class="chip chip-avoid" data-tier="avoid">✕ Avoid</button>
+        </div>
+        <div class="filter-row scroll-row" id="cat-filters" role="group" aria-label="Filter by food category"></div>
+      </div>
+      <div id="food-list" class="food-list"></div>
+    </section>
+
+    <!-- TAB 3: RESTAURANT MODE -->
+    <section id="panel-dining" class="tab-panel" role="tabpanel" aria-labelledby="tab-dining" hidden>
+      <article class="card compact-card">
+        <div class="card-header-row">
+          <h2 class="section-title">Restaurant Mode</h2>
+          <span class="pill pill-gold">2-Tier · Enjoy &amp; Relax</span>
+        </div>
+        <p class="muted-note">Dining out is for connection &amp; joy. Aim for <strong>Ideal Sattvic</strong> when available; otherwise pick a <strong>Smart Compromise</strong> (vegetarian, Kapha-light, low-Fire) without stress.</p>
+        <div class="filter-row scroll-row" id="cuisine-tabs" role="tablist" aria-label="Restaurant cuisines"></div>
+      </article>
+      <div id="dining-content"></div>
+    </section>
+
+    <!-- TAB 4: 7-DAY PLANNER & GROCERY -->
+    <section id="panel-planner" class="tab-panel" role="tabpanel" aria-labelledby="tab-planner" hidden>
+      <div class="subtab-bar" role="tablist" aria-label="Planner view">
+        <button type="button" class="subtab active" id="subtab-week" data-subtab="week">7-Day Plan</button>
+        <button type="button" class="subtab" id="subtab-grocery" data-subtab="grocery">Grocery List <span id="grocery-badge" class="badge">0</span></button>
+        <button type="button" class="subtab" id="subtab-recipes" data-subtab="recipes">Recipes</button>
+      </div>
+
+      <div id="planner-week-view">
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-autofill-week">Auto-Fill Balanced Week</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-backup-data">Backup / Restore</button>
+        </div>
+        <div id="week-grid" class="week-grid"></div>
+      </div>
+
+      <div id="planner-grocery-view" hidden>
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-porridge-staples">+ Porridge Essentials</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-checked">Clear Checked</button>
+        </div>
+        <form id="custom-grocery-form" class="inline-form">
+          <input type="text" id="custom-grocery-input" placeholder="Add custom item (e.g. Tulsi tea)…" aria-label="Add custom grocery item" />
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </form>
+        <div id="grocery-groups"></div>
+      </div>
+
+      <div id="planner-recipes-view" hidden>
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-recipe-manual">+ Add Recipe</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-recipe-photo">📷 Photo</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-scan-recipe-qr">⊞ Scan QR</button>
+        </div>
+        <input type="file" id="recipe-photo-input" accept="image/*" capture="environment" hidden />
+        <div id="recipe-bank"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: YOGIC RULES & JOY -->
+    <section id="panel-yogic" class="tab-panel" role="tabpanel" aria-labelledby="tab-yogic" hidden>
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="section-title">Mitāhāra <span class="sanskrit devanagari">मिताहार</span></h2>
+          <span class="pill pill-water">Kapha <span class="devanagari">कफ</span> + Virgo</span>
+        </div>
+        <div class="stomach-meter" aria-label="Stomach proportion: half solid food, quarter warm liquid, quarter empty">
+          <div class="meter-solid">½ Solid Food</div>
+          <div class="meter-liquid">¼ Liquid</div>
+          <div class="meter-air">¼ Space</div>
+        </div>
+        <p class="muted-note">Leaving ¼ empty lets <span class="sanskrit">Prāṇa <span class="devanagari">प्राण</span></span> circulate, prevents <span class="sanskrit">Kapha</span> heaviness, and keeps your Virgo digestion crisp and light.</p>
+      </article>
+
+      <div class="wave-divider" aria-hidden="true">〰 🪷 〰</div>
+
+      <article class="card">
+        <h2 class="section-title">Prayer Before Eating · <span class="sanskrit">Bhojana Mantra <span class="devanagari">भोजन मन्त्र</span></span></h2>
+        <div class="prayer-box">
+          <p class="prayer-deva">ब्रह्मार्पणं ब्रह्म हविर्ब्रह्माग्नौ ब्रह्मणा हुतम् । ब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥</p>
+          <p class="prayer-sanskrit">Brahmārpaṇaṁ brahma havir brahmāgnau brahmaṇā hutam · Brahmaiva tena gantavyaṁ brahma-karma-samādhinā</p>
+          <p class="prayer-trans">"May this fresh food nourish body, mind, and stillness. May I receive it with gratitude, lightness, and joy."</p>
+        </div>
+        <p class="muted-note">Take 2 slow breaths before the first bite. Cool, still water (癸水) + grateful heart (天相) turns any meal into medicine.</p>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Having Fun &amp; Enjoying Food · <span class="sanskrit">Ānanda <span class="devanagari">आनन्द</span></span></h2>
+        <ul class="clean-list" id="joy-rules-list"></ul>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Sattvic &amp; Yogic Guidelines · <span class="sanskrit">Sāttvika Āhāra <span class="devanagari">सात्त्विक आहार</span></span></h2>
+        <ul class="clean-list" id="yogic-rules-list"></ul>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Your Astro-Ayurveda Bridge</h2>
+        <ul class="clean-list">
+          <li><strong>Metal (喜神 — White &amp; Aromatic):</strong> Your #1 bridge. Crisp, gently pungent herbs &amp; vegetables (daikon, pear, barley, cardamom, ginger, fennel) clear Kapha without overheating your 39% BaZi Fire.</li>
+          <li><strong>Water (用神 — Dark &amp; Mineral):</strong> Hydrate weak 癸 Yin Water with dark legumes (beluga lentils, black beans), dark berries, black sesame, and warm herbal teas—without Kapha dampness or cold drinks.</li>
+          <li><strong>Shared Enemies to Minimize:</strong> Heavy Earth (忌神 — sugar, heavy dairy, wheat, fried foods) and scorching Fire (仇神 — chili overload, alcohol, excess caffeine).</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <!-- MODAL DIALOG (Porridge / Recipe / Backup) -->
+  <dialog id="app-dialog" class="app-dialog">
+    <div class="dialog-header">
+      <h2 id="dialog-title" class="section-title">Details</h2>
+      <button type="button" class="icon-btn" id="btn-close-dialog" aria-label="Close">✕</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" role="tablist" aria-label="Main navigation">
+    <button type="button" class="nav-item active" id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" data-tab="today">
+      <span class="nav-icon" aria-hidden="true">☀</span>
+      <span class="nav-label">Today</span>
+    </button>
+    <button type="button" class="nav-item" id="tab-compass" role="tab" aria-selected="false" aria-controls="panel-compass" data-tab="compass">
+      <span class="nav-icon" aria-hidden="true">◎</span>
+      <span class="nav-label">Compass</span>
+    </button>
+    <button type="button" class="nav-item" id="tab-dining" role="tab" aria-selected="false" aria-controls="panel-dining" data-tab="dining">
+      <span class="nav-icon" aria-hidden="true">❖</span>
+      <span class="nav-label">Dining</span>
+    </button>
+    <button type="button" class="nav-item" id="tab-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-tab="planner">
+      <span class="nav-icon" aria-hidden="true">☰</span>
+      <span class="nav-label">Planner</span>
+    </button>
+    <button type="button" class="nav-item" id="tab-yogic" role="tab" aria-selected="false" aria-controls="panel-yogic" data-tab="yogic">
+      <span class="nav-icon" aria-hidden="true">✦</span>
+      <span class="nav-label">Yogic</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
