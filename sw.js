@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pranawater-v6';
+const CACHE_NAME = 'pranawater-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './data.js',
   './app.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './favicon-64.png'
 ];
 
 self.addEventListener('install', (event) => {

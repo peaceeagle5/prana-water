@@ -1,6 +1,6 @@
 {
   "name": "Prana & Water — Sattvic Kapha Companion",
-  "short_name": "PranaWater",
+  "short_name": "Prana & Water",
   "description": "Personal Sattvic, Yogic, Kapha & BaZi Metal/Water food compass, restaurant guide, 7-day planner, and prayer/joy reminders.",
   "start_url": "./index.html",
   "display": "standalone",
@@ -9,10 +9,28 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
